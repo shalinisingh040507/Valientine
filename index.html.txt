@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom, #ffd6e8, #fff);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-top: 60px;
+      font-size: 2.8rem;
+      min-height: 80px;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.3rem;
+      margin: 20px;
+    }
+
+    button {
+      background: #ff4d88;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff1f6d;
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Typing Text -->
+  <h1 id="typing"></h1>
+
+  <p>
+    Happy 1 year together my love 🥺💑<br>
+    Every moment with you feels like magic 💕<br>
+    I made this just for you.
+  </p>
+
+  <button onclick="playVoice()">🎧 Play My Message</button>
+
+  <br><br>
+
+  <button onclick="yesClick()">YES 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 💔</button>
+
+  <!-- Audio -->
+  <audio id="voice" src="audio.mp3"></audio>
+  <audio id="music" src="music.mp3" autoplay loop></audio>
+
+  <script>
+    /* 🔤 Typing Animation */
+    const text = "💖 Will you be my Valentine, HIS_NAME? 💖";
+    let index = 0;
+
+    function typeText() {
+      if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, 80);
+      }
+    }
+    typeText();
+
+    /* 🎧 Play Voice */
+    function playVoice() {
+      document.getElementById("voice").play();
+    }
+
+    /* 💘 YES Button */
+    function yesClick() {
+      alert("YAYYYY 🥰💖 I love you forever!!!");
+    }
+
+    /* 🏃 NO Button Runs Away */
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      btn.style.left = Math.random() * 80 + "vw";
+      btn.style.top = Math.random() * 80 + "vh";
+    }
+
+    /* 💖 Floating Hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
